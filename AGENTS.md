@@ -61,6 +61,23 @@ Runs on Ruby 3.2, 3.3 and 3.4 in CI; `.ruby-version` pins 3.2.2 locally.
 `Gemfile.lock` is gitignored and untracked. `bundle install` changes it
 locally, which is expected. Never force-add it.
 
+## Writing specs
+
+Follow [Better Specs](https://www.betterspecs.org/) in new specs, and in the
+examples you change. In particular:
+
+- Name the method in `describe`: `.finish` for a class method, `#finish` for an
+  instance method.
+- Start each `context` with "when", "with" or "without".
+- Keep descriptions under 40 characters, in the present tense, without "should".
+- Check one thing per example.
+- Use `subject` and `let` rather than instance variables.
+- Mock only what you need to. Partial doubles of `ScraperWiki` are fine here,
+  because this gem delegates to it.
+
+Many older specs don't follow this yet. Leave them alone unless you're changing
+them anyway.
+
 ## Releasing
 
 Don't run `bundle exec rake release`. It exists only because of
